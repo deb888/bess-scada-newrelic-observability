@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BESS SCADA AI Chat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+    input, textarea { width: 100%; padding: 0.5rem; font-size: 1rem; }
+    button { margin-top: 1rem; padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+    pre { white-space: pre-wrap; background: #f4f4f4; padding: 1rem; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>BESS SCADA AI Chat</h1>
+  <p>Ask about a battery DUID. The assistant uses the last SCADA readings and recent New Relic logs to explain the issue and the fastest recovery.</p>
+  <form id="chat">
+    <label for="duid">DUID</label>
+    <input id="duid" value="BESS01" required />
+    <label for="question">Question</label>
+    <textarea id="question" rows="3" required>Why is the feed down and how do I recover it?</textarea>
+    <button type="submit">Ask</button>
+  </form>
+  <pre id="out">Ask a question to see the answer here.</pre>
+  <script>
+    document.getElementById('chat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const out = document.getElementById('out');
+      out.textContent = 'Thinking…';
+      const res = await fetch('/ai-chat/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          duid: document.getElementById('duid').value,
+          question: document.getElementById('question').value,
+        }),
+      });
+      const data = await res.json();
+      out.textContent = data.answer || data.message || data.error || JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>
