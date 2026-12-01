@@ -37,19 +37,23 @@ down, and gives L1/L2 engineers an AI chat to diagnose and recover fast.
 src/
   main.ts            boots Nest; loads the New Relic agent only when NEW_RELIC_LICENSE_KEY is set
   config.ts          env parsing with safe defaults
-  scada/             POST /scada/ingest, GET /scada/latest/:duid, MongoDB connection
+  scada/             POST /scada/ingest (local fallback), GET /scada/latest/:duid, MongoDB connection
+  iot-mqtt/          subscribes to AWS IoT Core MQTT, stores readings via ScadaService
   monitor/           1-minute cron; staleness rule (src/monitor/staleness.ts)
   newrelic/          Events API (BessScadaFeedDown) + NerdGraph NRQL queries
   ai-chat/           POST /ai-chat/ask, GET /ai-chat (static chat page)
   health/            GET /health
 ```
 
-Data flow: SCADA feed → `POST /scada/ingest` → MongoDB `scada_readings`
-→ 1-min cron checks newest reading per DUID → if stale ≥ 10 min,
+Data flow: the plant publishes readings to AWS IoT Core topic
+`bess/scada/+/reading` → the app subscribes over MQTT (TLS, X.509
+certs) and stores each reading in MongoDB `scada_readings` →
+1-min cron checks newest reading per DUID → if stale ≥ 10 min,
 `BessScadaFeedDown` event → New Relic Events API → NRQL alert condition
 in New Relic fires → L1/L2 open `GET /ai-chat`, ask about the DUID →
 app pulls last 20 readings + New Relic logs → LLM answers with the issue
-and recovery steps.
+and recovery steps. `POST /scada/ingest` is the local fallback for
+ingesting a reading without AWS IoT (setup in `docs/aws-iot-mqtt.md`).
 
 ## Environment variables
 
@@ -66,6 +70,12 @@ and recovery steps.
 | `LLM_BASE_URL` | _(none)_ | OpenAI-compatible base URL, e.g. `https://api.openai.com/v1` |
 | `LLM_API_KEY` | _(none)_ | LLM API key |
 | `LLM_MODEL` | `gpt-4o-mini` | Chat model |
+| `AWS_IOT_ENDPOINT` | _(none)_ | AWS IoT data endpoint, e.g. `<id>-ats.iot.<region>.amazonaws.com` |
+| `AWS_IOT_CLIENT_ID` | `bess-scada-observability` | MQTT client ID (must match the IoT policy) |
+| `AWS_IOT_TOPIC` | `bess/scada/+/reading` | Topic subscribed to; `+` is the DUID |
+| `AWS_IOT_CERT_PATH` | _(none)_ | Path to the Thing's device certificate |
+| `AWS_IOT_KEY_PATH` | _(none)_ | Path to the Thing's private key |
+| `AWS_IOT_CA_PATH` | _(none)_ | Path to the Amazon Root CA certificate |
 
 ## Run
 

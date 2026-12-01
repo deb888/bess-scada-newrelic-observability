@@ -15,4 +15,11 @@ export const config = {
   llmBaseUrl: process.env.LLM_BASE_URL ?? '',
   llmApiKey: process.env.LLM_API_KEY ?? '',
   llmModel: process.env.LLM_MODEL ?? 'gpt-4o-mini',
+  awsIotEndpoint: process.env.AWS_IOT_ENDPOINT ?? '',
+  awsIotClientId:
+    process.env.AWS_IOT_CLIENT_ID ?? 'bess-scada-observability',
+  awsIotTopic: process.env.AWS_IOT_TOPIC ?? 'bess/scada/+/reading',
+  awsIotCertPath: process.env.AWS_IOT_CERT_PATH ?? '',
+  awsIotKeyPath: process.env.AWS_IOT_KEY_PATH ?? '',
+  awsIotCaPath: process.env.AWS_IOT_CA_PATH ?? '',
 };

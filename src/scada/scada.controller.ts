@@ -12,7 +12,8 @@ import { ScadaService } from './scada.service';
 export class ScadaController {
   constructor(private readonly scada: ScadaService) {}
 
-  /** The SCADA plant feed POSTs one reading here; it is stored as-is. */
+  /** Local/fallback ingest: a reading is POSTed here and stored as-is.
+      The primary path is AWS IoT Core MQTT (see docs/aws-iot-mqtt.md). */
   @Post('ingest')
   async ingest(@Body() body: any) {
     if (
