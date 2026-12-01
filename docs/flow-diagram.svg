@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#14143a" stroke-width="1"/>
+    </pattern>
+    <filter id="glow-cyan" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-magenta" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-green" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-amber" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-purple" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#00e5ff"/>
+    </marker>
+    <marker id="arrow-magenta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff2ea6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2bff88"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffb300"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b967ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="#04041a"/>
+  <rect width="1200" height="760" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <text x="600" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#00e5ff" filter="url(#glow-cyan)" letter-spacing="3">BESS SCADA OBSERVABILITY</text>
+  <text x="600" y="72" text-anchor="middle" font-size="14" fill="#8a8ab8" letter-spacing="2">SCADA FEED -&gt; 10-MINUTE RULE -&gt; NEW RELIC ALERT -&gt; AI-ASSISTED RECOVERY</text>
+
+  <!-- Row A: ingest -->
+  <g filter="url(#glow-cyan)">
+    <rect x="30" y="100" width="300" height="66" rx="10" fill="#0a0a24" stroke="#00e5ff" stroke-width="2"/>
+    <text x="180" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#00e5ff">SCADA PLANT FEED</text>
+    <text x="180" y="152" text-anchor="middle" font-size="13" fill="#9be9ff">4 BESS &#183; DUIDs BESS01&#8211;04</text>
+  </g>
+  <g filter="url(#glow-cyan)">
+    <rect x="450" y="100" width="300" height="66" rx="10" fill="#0a0a24" stroke="#00e5ff" stroke-width="2"/>
+    <text x="600" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#00e5ff">POST /scada/ingest</text>
+    <text x="600" y="152" text-anchor="middle" font-size="13" fill="#9be9ff">NestJS &#183; stores one reading</text>
+  </g>
+  <g filter="url(#glow-cyan)">
+    <rect x="870" y="100" width="300" height="66" rx="10" fill="#0a0a24" stroke="#00e5ff" stroke-width="2"/>
+    <text x="1020" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#00e5ff">MongoDB</text>
+    <text x="1020" y="152" text-anchor="middle" font-size="13" fill="#9be9ff">scada_readings collection</text>
+  </g>
+  <line x1="330" y1="133" x2="446" y2="133" stroke="#00e5ff" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+  <line x1="750" y1="133" x2="866" y2="133" stroke="#00e5ff" stroke-width="2.5" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Row B: monitor -->
+  <g filter="url(#glow-amber)">
+    <rect x="870" y="232" width="300" height="66" rx="10" fill="#0a0a24" stroke="#ffb300" stroke-width="2"/>
+    <text x="1020" y="260" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb300">MONITOR &#183; 1-MIN CRON</text>
+    <text x="1020" y="284" text-anchor="middle" font-size="13" fill="#ffe1a1">newest reading per DUID</text>
+  </g>
+  <g filter="url(#glow-amber)">
+    <rect x="450" y="232" width="300" height="66" rx="10" fill="#0a0a24" stroke="#ffb300" stroke-width="2"/>
+    <text x="600" y="260" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb300">STALE &gt;= 10 MIN?</text>
+    <text x="600" y="284" text-anchor="middle" font-size="13" fill="#ffe1a1">or never read at all</text>
+  </g>
+  <g filter="url(#glow-green)">
+    <rect x="30" y="232" width="300" height="66" rx="10" fill="#0a0a24" stroke="#2bff88" stroke-width="2"/>
+    <text x="180" y="260" text-anchor="middle" font-size="17" font-weight="700" fill="#2bff88">HEALTHY</text>
+    <text x="180" y="284" text-anchor="middle" font-size="13" fill="#b8ffce">no action &#183; keep watching</text>
+  </g>
+  <line x1="1020" y1="166" x2="1020" y2="228" stroke="#ffb300" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <line x1="870" y1="265" x2="754" y2="265" stroke="#ffb300" stroke-width="2.5" marker-end="url(#arrow-amber)"/>
+  <line x1="450" y1="265" x2="334" y2="265" stroke="#2bff88" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+  <text x="392" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#2bff88">NO</text>
+
+  <!-- Row C: New Relic -->
+  <g filter="url(#glow-magenta)">
+    <rect x="450" y="364" width="300" height="66" rx="10" fill="#0a0a24" stroke="#ff2ea6" stroke-width="2"/>
+    <text x="600" y="392" text-anchor="middle" font-size="17" font-weight="700" fill="#ff2ea6">BessScadaFeedDown EVENT</text>
+    <text x="600" y="416" text-anchor="middle" font-size="13" fill="#ffb8de">duid &#183; minutes down &#183; last reading</text>
+  </g>
+  <g filter="url(#glow-magenta)">
+    <rect x="870" y="364" width="300" height="66" rx="10" fill="#0a0a24" stroke="#ff2ea6" stroke-width="2"/>
+    <text x="1020" y="392" text-anchor="middle" font-size="17" font-weight="700" fill="#ff2ea6">NEW RELIC ALERT</text>
+    <text x="1020" y="416" text-anchor="middle" font-size="13" fill="#ffb8de">Events API &#183; NRQL condition</text>
+  </g>
+  <line x1="600" y1="298" x2="600" y2="360" stroke="#ff2ea6" stroke-width="2.5" marker-end="url(#arrow-magenta)"/>
+  <text x="618" y="335" font-size="13" font-weight="700" fill="#ff2ea6">YES</text>
+  <line x1="750" y1="397" x2="866" y2="397" stroke="#ff2ea6" stroke-width="2.5" marker-end="url(#arrow-magenta)"/>
+
+  <!-- Row D: AI chat -->
+  <g filter="url(#glow-purple)">
+    <rect x="870" y="496" width="300" height="66" rx="10" fill="#0a0a24" stroke="#b967ff" stroke-width="2"/>
+    <text x="1020" y="524" text-anchor="middle" font-size="17" font-weight="700" fill="#b967ff">L1 / L2 ENGINEER</text>
+    <text x="1020" y="548" text-anchor="middle" font-size="13" fill="#dcc2ff">opens /ai-chat &#183; asks about DUID</text>
+  </g>
+  <g filter="url(#glow-purple)">
+    <rect x="450" y="496" width="300" height="66" rx="10" fill="#0a0a24" stroke="#b967ff" stroke-width="2"/>
+    <text x="600" y="524" text-anchor="middle" font-size="17" font-weight="700" fill="#b967ff">AI CHAT PULLS CONTEXT</text>
+    <text x="600" y="548" text-anchor="middle" font-size="13" fill="#dcc2ff">last 20 readings + NR logs + events</text>
+  </g>
+  <g filter="url(#glow-purple)">
+    <rect x="30" y="496" width="300" height="66" rx="10" fill="#0a0a24" stroke="#b967ff" stroke-width="2"/>
+    <text x="180" y="524" text-anchor="middle" font-size="17" font-weight="700" fill="#b967ff">LLM DIAGNOSIS</text>
+    <text x="180" y="548" text-anchor="middle" font-size="13" fill="#dcc2ff">issue + ordered recovery steps</text>
+  </g>
+  <line x1="1020" y1="430" x2="1020" y2="492" stroke="#b967ff" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <line x1="870" y1="529" x2="754" y2="529" stroke="#b967ff" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <line x1="450" y1="529" x2="334" y2="529" stroke="#b967ff" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- Row E: recovery -->
+  <g filter="url(#glow-green)">
+    <rect x="30" y="628" width="1140" height="56" rx="10" fill="#0a0a24" stroke="#2bff88" stroke-width="2"/>
+    <text x="600" y="663" text-anchor="middle" font-size="17" font-weight="700" fill="#2bff88">FEED RECOVERS -&gt; MONITOR CLEARS THE EPISODE -&gt; NEXT OUTAGE ALERTS AGAIN</text>
+  </g>
+  <line x1="180" y1="562" x2="180" y2="624" stroke="#2bff88" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <text x="600" y="728" text-anchor="middle" font-size="13" fill="#8a8ab8" letter-spacing="2">bess-scada-newrelic-observability &#183; NestJS + MongoDB + New Relic + LLM</text>
+</svg>

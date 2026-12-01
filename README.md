@@ -4,6 +4,10 @@ NestJS + TypeScript + MongoDB app that watches SCADA feeds for 4 battery
 energy storage systems (BESS), raises a New Relic alert when a feed goes
 down, and gives L1/L2 engineers an AI chat to diagnose and recover fast.
 
+## Flow
+
+![Flow diagram](docs/flow-diagram.svg)
+
 ## Assumptions
 
 - 4 BESS units. DUIDs come from `BESS_DUIDS` (comma-separated), default
